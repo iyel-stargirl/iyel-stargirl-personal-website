@@ -17,11 +17,13 @@
   flex-direction: column;
   gap: 1.2rem;
   padding: 2rem;
-  background: var(--block);
-  color: var(--on-block);
+  border: 1.5px dashed var(--line);
+  color: var(--fg);
   overflow: hidden;
-  
+  transition: transform 0.5s var(--ease);
 }
+.feature:hover { transform: translateY(-4px); }
+.feature :focus-visible { outline-color: var(--fg); }
 .feature h2 { font-size: 2rem; letter-spacing: -0.01em; }
 .feature p {
   max-width: 34rem;
@@ -29,7 +31,7 @@
   line-height: 1.55;
   text-wrap: pretty;
 }
-.feature .btn { width: auto; justify-self: start; min-width: 10rem; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 .feature__info { position: relative; z-index: 2; display: grid; justify-items: start; gap: 0.9rem; }
 
 .slot {
@@ -47,6 +49,7 @@
 .slot h2 { font-size: 1.5rem; }
 .slot p { color: var(--muted); }
 .slot__info { display: grid; gap: 0.55rem; }
+.feature .btn--ghost:not([aria-disabled="true"]),
 .slot .btn--ghost:not([aria-disabled="true"]) {
   width: auto;
   justify-self: start;
@@ -54,6 +57,7 @@
   color: var(--fg);
   cursor: pointer;
 }
+.feature .btn--ghost:not([aria-disabled="true"]):hover,
 .slot .btn--ghost:not([aria-disabled="true"]):hover {
   transform: translateY(-3px);
   background: var(--block);
@@ -268,6 +272,8 @@
   flex: 1;
   min-height: 15rem;
   border: 1px solid color-mix(in srgb, var(--on-block) 45%, transparent);
+  background: var(--block);
+  color: var(--on-block);
   overflow: hidden;
   transition: transform 0.6s var(--ease);
   font-size: 0.72rem;
