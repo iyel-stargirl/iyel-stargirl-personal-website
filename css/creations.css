@@ -1,0 +1,157 @@
+/* Creations page */
+
+/* ---------- 7. Creations ---------- */
+/* One large featured project, two slimmer "in progress" slots. */
+.creations {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  grid-template-areas: "feature slotA" "feature slotB";
+  gap: 1rem;
+  padding: 3rem 0;
+}
+
+.feature {
+  grid-area: feature;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem;
+  background: var(--block);
+  color: var(--on-block);
+  overflow: hidden;
+  
+}
+.feature h2 { font-size: 2rem; letter-spacing: -0.01em; }
+.feature p {
+  max-width: 34rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.feature .btn { width: auto; justify-self: start; min-width: 10rem; }
+.feature__info { position: relative; z-index: 2; display: grid; justify-items: start; gap: 0.9rem; }
+
+.slot {
+  display: grid;
+  align-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1.5px dashed var(--line);
+  transition: transform 0.5s var(--ease);
+}
+.slot:nth-of-type(2) { grid-area: slotA; }
+.slot:nth-of-type(3) { grid-area: slotB; }
+.slot h2 { font-size: 1.5rem; }
+.slot p { color: var(--muted); }
+.slot:hover { transform: translateY(-4px); }
+
+/* CCTV viewfinder (decorative) */
+.viewfinder {
+  position: relative;
+  container-type: inline-size;
+  flex: 1;
+  min-height: 15rem;
+  border: 1px solid color-mix(in srgb, var(--on-block) 45%, transparent);
+  overflow: hidden;
+  transition: transform 0.6s var(--ease);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.feature:hover .viewfinder { transform: scale(1.02); }
+
+/* Corner brackets */
+.viewfinder::before, .viewfinder::after {
+  content: "";
+  position: absolute;
+  width: 1.4rem; height: 1.4rem;
+  border: 2px solid var(--on-block);
+}
+.viewfinder::before { top: 0.6rem; left: 0.6rem; border-right: 0; border-bottom: 0; }
+.viewfinder::after { bottom: 0.6rem; right: 0.6rem; border-left: 0; border-top: 0; }
+
+.viewfinder__rec, .viewfinder__cam { position: absolute; top: 0.9rem; }
+.viewfinder__rec { left: 2.4rem; display: flex; align-items: center; gap: 0.4rem; }
+.viewfinder__rec::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; animation: blink 1.4s steps(2) infinite; }
+.viewfinder__cam { right: 2.4rem; }
+
+.viewfinder__road { position: absolute; left: 0; right: 0; bottom: 28%; border-top: 1px dashed color-mix(in srgb, var(--on-block) 50%, transparent); }
+
+.viewfinder__car {
+  position: absolute;
+  bottom: 31%;
+  width: 3.4rem; height: 1.3rem;
+  border: 2px solid var(--on-block);
+  border-radius: 0.5rem 0.9rem 0.2rem 0.2rem;
+}
+.viewfinder__car--a { left: 50%; animation: drive-a 6s infinite; }
+.viewfinder__car--b { left: 50%; transform: scaleX(-1); animation: drive-b 6s infinite; }
+
+.viewfinder__box {
+  position: absolute;
+  left: 50%; bottom: 22%;
+  width: 7.6rem; height: 4.6rem;
+  transform: translateX(-50%);
+  padding: 0.15rem 0.3rem;
+  border: 2px solid var(--on-block);
+  background: color-mix(in srgb, var(--on-block) 14%, transparent);
+  opacity: 0;
+  animation: detect 6s infinite;
+}
+
+.viewfinder__scan {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--on-block) 55%, transparent) 0 2px,
+    transparent 2px
+  ) no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 0;
+  animation: scan 4s linear infinite;
+}
+
+
+/* Loop (6s): two cars approach, collide, the system flags the accident, then the scene resets.
+   The cars meet at the horizontal center, where the detection box is drawn. */
+@keyframes drive-a {
+  0%   { opacity: 1; transform: translateX(calc(-50cqi + 1.8rem)); animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.6); }
+  40%  { transform: translateX(-3.5rem); animation-timing-function: var(--ease); }
+  46%  { transform: translateX(-3.3rem) rotate(-5deg); }
+  88%  { transform: translateX(-3.3rem) rotate(-5deg); opacity: 1; }
+  96%, 100% { transform: translateX(-3.3rem) rotate(-5deg); opacity: 0; }
+}
+@keyframes drive-b {
+  0%   { opacity: 1; transform: translateX(calc(50cqi - 0.8rem)) scaleX(-1); animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.6); }
+  40%  { transform: translateX(0.1rem) scaleX(-1); animation-timing-function: var(--ease); }
+  46%  { transform: translateX(-0.1rem) scaleX(-1) rotate(4deg); }
+  88%  { transform: translateX(-0.1rem) scaleX(-1) rotate(4deg); opacity: 1; }
+  96%, 100% { transform: translateX(-0.1rem) scaleX(-1) rotate(4deg); opacity: 0; }
+}
+@keyframes detect {
+  0%, 42% { opacity: 0; transform: translateX(-50%) scale(0.88); }
+  48%     { opacity: 1; transform: translateX(-50%) scale(1); }
+  88%     { opacity: 1; transform: translateX(-50%) scale(1); }
+  96%, 100% { opacity: 0; transform: translateX(-50%) scale(1); }
+}
+@keyframes scan { to { background-position: 0 100%; } }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Keep the decorative loop idle while it is offscreen. */
+.viewfinder:not(.is-in-view) .viewfinder__rec::before,
+.viewfinder:not(.is-in-view) .viewfinder__car,
+.viewfinder:not(.is-in-view) .viewfinder__box,
+.viewfinder:not(.is-in-view) .viewfinder__scan { animation-play-state: paused; }
+
+/* Reduced motion: show the "accident detected" moment as a still frame instead of an empty scene. */
+@media (prefers-reduced-motion: reduce) {
+  .viewfinder__car--a { transform: translateX(-3.3rem) rotate(-5deg); }
+  .viewfinder__car--b { transform: translateX(-0.1rem) scaleX(-1) rotate(4deg); }
+  .viewfinder__box { opacity: 1; }
+  .viewfinder__scan { display: none; }
+}
+
+@media (max-width: 860px) {
+  .creations { grid-template-columns: 1fr; grid-template-areas: "feature" "slotA" "slotB"; }
+}
