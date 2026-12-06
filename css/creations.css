@@ -1,11 +1,11 @@
 /* Creations page */
 
 /* ---------- 7. Creations ---------- */
-/* One large featured project, two slimmer "in progress" slots. */
+/* Featured work, active project cards, and muted coming-soon slots. */
 .creations {
   display: grid;
   grid-template-columns: 1.7fr 1fr;
-  grid-template-areas: "feature slotA" "feature slotB";
+  grid-template-areas: "feature slotA" "feature slotB" "futureA futureB";
   gap: 1rem;
   padding: 3rem 0;
 }
@@ -34,7 +34,7 @@
 
 .slot {
   display: grid;
-  align-content: space-between;
+  align-content: start;
   gap: 1rem;
   padding: 1.5rem;
   border: 1.5px dashed var(--line);
@@ -42,9 +42,224 @@
 }
 .slot:nth-of-type(2) { grid-area: slotA; }
 .slot:nth-of-type(3) { grid-area: slotB; }
+.slot:nth-of-type(4) { grid-area: futureA; }
+.slot:nth-of-type(5) { grid-area: futureB; }
 .slot h2 { font-size: 1.5rem; }
 .slot p { color: var(--muted); }
+.slot__info { display: grid; gap: 0.55rem; }
+.slot .btn--ghost:not([aria-disabled="true"]) {
+  width: auto;
+  justify-self: start;
+  min-width: 8rem;
+  color: var(--fg);
+  cursor: pointer;
+}
+.slot .btn--ghost:not([aria-disabled="true"]):hover {
+  transform: translateY(-3px);
+  background: var(--block);
+  color: var(--on-block);
+}
+.slot .btn--ghost[aria-disabled="true"] { width: auto; min-width: 8rem; justify-self: start; cursor: not-allowed; }
+.slot--upcoming { opacity: 0.58; }
 .slot:hover { transform: translateY(-4px); }
+.slot--upcoming:hover { transform: none; }
+
+/* Decorative project previews */
+.project-animation {
+  position: relative;
+  container-type: inline-size;
+  min-height: 10rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--on-block) 45%, transparent);
+  background: var(--block);
+  color: var(--on-block);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+.project-animation *, .project-animation *::before, .project-animation *::after { animation-play-state: paused; }
+.project-animation.is-in-view *, .project-animation.is-in-view *::before, .project-animation.is-in-view *::after { animation-play-state: running; }
+
+.scene-label, .scene-status {
+  position: absolute;
+  top: 0.55rem;
+  font-size: 0.5rem;
+}
+.scene-label { left: 0.75rem; }
+.scene-label i { margin-left: 0.35rem; font-style: normal; opacity: 0.55; }
+.scene-status { right: 0.75rem; opacity: 0.7; }
+.scene-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.38rem;
+  height: 0.38rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: scene-pulse 1.5s steps(2) infinite;
+}
+
+.medisync-scene, .guide-scene { position: absolute; inset: 1.65rem 0.55rem 0.4rem; }
+.medisync-scene::before {
+  content: "";
+  position: absolute;
+  top: 51%;
+  left: 5%;
+  width: 90%;
+  border-top: 1px dashed color-mix(in srgb, var(--on-block) 38%, transparent);
+}
+.health-record {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: min(28cqi, 5rem);
+  min-width: 3.6rem;
+  height: 1.3rem;
+  border: 1px solid color-mix(in srgb, var(--on-block) 72%, transparent);
+  background: var(--block);
+  color: var(--on-block);
+  font-size: 0.43rem;
+  animation-duration: 6s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-iteration-count: infinite;
+}
+.health-record--visit { left: 7%; top: 22%; animation-name: merge-visit; }
+.health-record--allergy { left: 68%; top: 22%; animation-name: merge-allergy; }
+.health-record--contact { left: 7%; top: 72%; animation-name: merge-contact; }
+.record-hub {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 0.25rem 0.4rem;
+  width: min(64cqi, 11rem);
+  min-height: 3rem;
+  padding: 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--on-block) 65%, transparent);
+  background: var(--block);
+  transform: translate(-50%, -50%);
+  animation: secure-record 6s ease-in-out infinite;
+}
+.record-hub__cross {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.record-hub__title { font-size: 0.4rem; line-height: 1.15; letter-spacing: 0.035em; overflow-wrap: anywhere; }
+.record-hub__lines { display: grid; gap: 0.16rem; }
+.record-hub__lines i { display: block; width: 85%; border-top: 1px solid color-mix(in srgb, var(--on-block) 70%, transparent); }
+.record-hub__lines i:nth-child(2) { width: 66%; opacity: 0.65; }
+.record-hub__lines i:nth-child(3) { width: 45%; opacity: 0.45; }
+.record-lock, .record-backup {
+  position: absolute;
+  z-index: 3;
+  padding: 0.22rem 0.38rem;
+  border: 1px solid color-mix(in srgb, var(--on-block) 65%, transparent);
+  background: var(--block);
+  color: var(--on-block);
+  font-size: 0.4rem;
+  opacity: 0;
+}
+.record-lock { top: 56%; left: 50%; transform: translate(-50%, -50%); animation: lock-record 6s ease-in-out infinite; }
+.record-backup { right: 3%; bottom: 1%; animation: backup-record 6s ease-in-out infinite; }
+
+.guide-campus {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(32cqi, 6.5rem);
+  height: 3.4rem;
+  border: 1px solid color-mix(in srgb, var(--on-block) 75%, transparent);
+  border-top: 0;
+  transform: translate(-50%, -50%);
+  animation: campus-glow 5.4s ease-in-out infinite;
+}
+.guide-campus__roof {
+  position: absolute;
+  top: 0;
+  left: -8%;
+  width: 116%;
+  height: 0.75rem;
+  border: 1px solid currentColor;
+  clip-path: polygon(50% 0, 100% 65%, 100% 100%, 0 100%, 0 65%);
+}
+.guide-campus__sign {
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  width: 100%;
+  text-align: center;
+  font-size: 0.36rem;
+  transform: translateX(-50%);
+}
+.guide-campus__columns {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  display: flex;
+  justify-content: space-around;
+  height: 1.4rem;
+}
+.guide-campus__columns i { width: 0.28rem; border: 1px solid currentColor; border-bottom: 0; }
+.guide-path {
+  position: absolute;
+  z-index: 0;
+  width: 17%;
+  border-top: 1px dashed color-mix(in srgb, var(--on-block) 62%, transparent);
+  transform-origin: center;
+}
+.guide-path::after {
+  content: "";
+  position: absolute;
+  top: -0.13rem;
+  left: 0;
+  width: 0.26rem;
+  height: 0.26rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: guide-travel 1.8s linear infinite;
+}
+.guide-path--programs { top: 34%; left: 23%; transform: rotate(22deg); }
+.guide-path--services { top: 34%; right: 23%; transform: rotate(-22deg); }
+.guide-path--services::after { animation-direction: reverse; }
+.guide-path--contact { top: 70%; left: 41%; width: 18%; transform: rotate(90deg); }
+.guide-topic {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 0.18rem;
+  width: min(32cqi, 6rem);
+  padding: 0.35rem 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--on-block) 70%, transparent);
+  background: var(--block);
+  color: var(--on-block);
+  animation: guide-highlight 5.4s ease-in-out infinite;
+}
+.guide-topic b { font-size: 0.44rem; }
+.guide-topic span { font-size: 0.38rem; font-weight: 400; opacity: 0.7; }
+.guide-topic--programs { top: 15%; left: 2%; }
+.guide-topic--services { top: 15%; right: 2%; animation-delay: -3.6s; }
+.guide-topic--contact { bottom: 0; left: 50%; transform: translateX(-50%); animation-delay: -1.8s; }
+.guide-cursor {
+  position: absolute;
+  z-index: 2;
+  top: 36%;
+  left: 33%;
+  font-size: 0.8rem;
+  animation: guide-cursor 5.4s steps(1, end) infinite;
+}
 
 /* CCTV viewfinder (decorative) */
 .viewfinder {
@@ -75,7 +290,7 @@
 .viewfinder__rec::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; animation: blink 1.4s steps(2) infinite; }
 .viewfinder__cam { right: 2.4rem; }
 
-.viewfinder__road { position: absolute; left: 0; right: 0; bottom: 28%; border-top: 1px dashed color-mix(in srgb, var(--on-block) 50%, transparent); }
+.viewfinder__road { position: absolute; left: 0; right: 0; bottom: 31%; border-top: 1px dashed color-mix(in srgb, var(--on-block) 50%, transparent); }
 
 .viewfinder__car {
   position: absolute;
@@ -89,12 +304,15 @@
 
 .viewfinder__box {
   position: absolute;
-  left: 50%; bottom: 22%;
-  width: 7.6rem; height: 4.6rem;
+  left: 50%; bottom: 29%;
+  display: flex;
+  justify-content: center;
+  width: 8.5rem; height: 4rem;
   transform: translateX(-50%);
-  padding: 0.15rem 0.3rem;
+  padding: 0.25rem 0.3rem;
   border: 2px solid var(--on-block);
   background: color-mix(in srgb, var(--on-block) 14%, transparent);
+  text-align: center;
   opacity: 0;
   animation: detect 6s infinite;
 }
@@ -137,6 +355,52 @@
 }
 @keyframes scan { to { background-position: 0 100%; } }
 @keyframes blink { 50% { opacity: 0; } }
+@keyframes scene-pulse { 50% { opacity: 0.2; } }
+@keyframes merge-visit {
+  0%, 12% { left: 7%; top: 22%; opacity: 1; transform: scale(1); }
+  42% { left: 50%; top: 52%; opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+  51%, 94% { left: 50%; top: 52%; opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+  100% { left: 7%; top: 22%; opacity: 0; transform: scale(1); }
+}
+@keyframes merge-allergy {
+  0%, 16% { left: 68%; top: 22%; opacity: 1; transform: scale(1); }
+  45% { left: 50%; top: 52%; opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+  54%, 94% { left: 50%; top: 52%; opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+  100% { left: 68%; top: 22%; opacity: 0; transform: scale(1); }
+}
+@keyframes merge-contact {
+  0%, 20% { left: 7%; top: 72%; opacity: 1; transform: scale(1); }
+  48% { left: 50%; top: 52%; opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+  57%, 94% { left: 50%; top: 52%; opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+  100% { left: 7%; top: 72%; opacity: 0; transform: scale(1); }
+}
+@keyframes secure-record {
+  0%, 38%, 100% { box-shadow: none; }
+  48%, 75% { box-shadow: 0 0 0.8rem color-mix(in srgb, var(--on-block) 35%, transparent); }
+}
+@keyframes lock-record {
+  0%, 48%, 90%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.65); }
+  56%, 82% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes backup-record {
+  0%, 67%, 94%, 100% { opacity: 0; transform: translateY(0.35rem); }
+  74%, 87% { opacity: 1; transform: translateY(0); }
+}
+@keyframes campus-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--on-block) 45%, transparent)); }
+}
+@keyframes guide-highlight {
+  0%, 28%, 100% { opacity: 0.68; box-shadow: none; }
+  7%, 20% { opacity: 1; box-shadow: 0 0 0.75rem color-mix(in srgb, var(--on-block) 27%, transparent); }
+}
+@keyframes guide-travel { to { left: calc(100% - 0.26rem); } }
+@keyframes guide-cursor {
+  0%, 28% { left: 32%; top: 38%; opacity: 1; }
+  33%, 61% { left: 64%; top: 38%; opacity: 1; }
+  66%, 94% { left: 51%; top: 76%; opacity: 1; }
+  100% { left: 32%; top: 38%; opacity: 0; }
+}
 
 /* Keep the decorative loop idle while it is offscreen. */
 .viewfinder:not(.is-in-view) .viewfinder__rec::before,
@@ -146,6 +410,8 @@
 
 /* Reduced motion: show the "accident detected" moment as a still frame instead of an empty scene. */
 @media (prefers-reduced-motion: reduce) {
+  .project-animation * { animation: none !important; }
+  .record-lock, .record-backup { display: none; }
   .viewfinder__car--a { transform: translateX(-3.3rem) rotate(-5deg); }
   .viewfinder__car--b { transform: translateX(-0.1rem) scaleX(-1) rotate(4deg); }
   .viewfinder__box { opacity: 1; }
@@ -153,5 +419,5 @@
 }
 
 @media (max-width: 860px) {
-  .creations { grid-template-columns: 1fr; grid-template-areas: "feature" "slotA" "slotB"; }
+  .creations { grid-template-columns: 1fr; grid-template-areas: "feature" "slotA" "slotB" "futureA" "futureB"; }
 }

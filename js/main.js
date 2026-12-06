@@ -208,7 +208,7 @@ function initReveals() {
       entry.target.classList.toggle("is-in-view", entry.isIntersecting);
     });
   });
-  document.querySelectorAll(".viewfinder").forEach((el) => motionObserver.observe(el));
+  document.querySelectorAll(".viewfinder, .project-animation").forEach((el) => motionObserver.observe(el));
 }
 
 /* ---------- 5. Start-up sequence ----------

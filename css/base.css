@@ -101,6 +101,6 @@ a.bar:active { transform: translateX(-2px); box-shadow: 2px 0 0 var(--line); }
   width: 100%;
   border: 1px dashed var(--line);
   color: var(--muted);
-  cursor: not-allowed;
+  cursor: pointer;
 }
 
